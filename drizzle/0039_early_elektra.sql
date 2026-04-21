@@ -1,0 +1,1 @@
+ALTER TABLE "vote" ADD COLUMN "vote_key" text NOT NULL;

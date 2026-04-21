@@ -1,0 +1,149 @@
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <title>แจ้งเตือนการทานยา</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- บอกคลายเอนต์ว่าใช้เฉพาะโหมดสว่าง -->
+    <meta name="color-scheme" content="light">
+    <meta name="supported-color-schemes" content="light">
+    <style>
+
+      :root { color-scheme: light;}
+
+
+      html, body { background:#f2f4f7 !important; color:#111827 !important; }
+
+
+      .wrapper-bg { background:#f2f4f7; }
+      .container   { background:#ffffff; }
+      .header      { background:#26233c; color:#ffffff; }
+      .card        { background:#f8fafc; border:1px solid #e5e7eb; }
+      .footer      { background:#f8fafc; border-top:1px solid #e5e7eb; color:#6b7280; }
+      .btn         { background:#26233c; color:#ffffff; }
+
+
+      @media (prefers-color-scheme: dark) {
+        html, body { background:#f2f4f7 !important; color:#111827 !important; }
+        .wrapper-bg { background:#f2f4f7 !important; }
+        .container { background:#ffffff !important; }
+        .header { background:#26233c !important; color:#ffffff !important; }
+        .card   { background:#f8fafc !important; border-color:#e5e7eb !important; }
+        .footer { background:#f8fafc !important; border-top-color:#e5e7eb !important; color:#6b7280 !important; }
+        .btn    { background:#26233c !important; color:#ffffff !important; }
+        a { color: inherit !important; }
+      }
+
+      /* Outlook.com / Office365 web dark mode */
+      [data-ogsc] .header, [data-ogsb] .header { background:#26233c !important; color:#ffffff !important; }
+      [data-ogsc] .card,   [data-ogsb] .card   { background:#f8fafc !important; border-color:#e5e7eb !important; }
+      [data-ogsc] .footer, [data-ogsb] .footer { background:#f8fafc !important; border-top-color:#e5e7eb !important; color:#6b7280 !important; }
+      [data-ogsc] .btn,    [data-ogsb] .btn    { background:#26233c !important; color:#ffffff !important; }
+    </style>
+  </head>
+
+  <body style="margin:0;padding:0;background:#f2f4f7;font-family:Segoe UI,Tahoma,Arial,sans-serif;line-height:1.6;color:#111827;">
+
+    <div style="display:none;max-height:0;overflow:hidden;opacity:0;">
+      ถึงเวลาเตือนการทานยาแล้ว: {{medicalName}} เวลา {{scheduleTime}} น.
+    </div>
+
+    <!-- Wrapper background -->
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="wrapper-bg" bgcolor="#f2f4f7" style="background:#f2f4f7;">
+      <tr>
+        <td align="center" style="padding:24px;">
+          <!-- Container -->
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="container"
+                 style="max-width:600px;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,0.08);" bgcolor="#ffffff">
+            <!-- Header -->
+            <tr>
+              <td class="header" bgcolor="#26233c" style="background:#26233c;padding:32px 28px;text-align:center;color:#ffffff;">
+                <h1 style="margin:0;font-size:22px;color:#ffffff;">แจ้งเตือนการทานยา</h1>
+                <p style="margin:8px 0 0;font-size:14px;opacity:.95;color:#ffffff;">อย่าลืมทานยาให้ตรงเวลาเพื่อสุขภาพที่ดีนะครับ</p>
+              </td>
+            </tr>
+
+            <!-- Content -->
+            <tr>
+              <td style="padding:28px;background:#ffffff;color:#111827;" bgcolor="#ffffff">
+                <p style="margin:0 0 8px;font-size:16px;">สวัสดี {{patientName}}</p>
+                <p style="margin:0 0 20px;font-size:15px;color:#4b5563;">
+                  ถึงเวลาสำหรับการทานยาตามกำหนดของคุณแล้ว โปรดตรวจสอบรายละเอียดด้านล่าง
+                </p>
+
+                <!-- Summary Card -->
+                <table width="100%" role="presentation" cellpadding="0" cellspacing="0" class="card"
+                       style="background:#f8fafc;border:1px solid #e5e7eb;" bgcolor="#f8fafc">
+                  <tr>
+                    <td style="padding:20px;background:#f8fafc;" bgcolor="#f8fafc">
+                      <table width="100%" role="presentation" cellpadding="0" cellspacing="0" style="background:#f8fafc;" bgcolor="#f8fafc">
+                        <tr>
+                          <td style="padding:6px 0;font-size:14px;color:#6b7280;width:30%;">ชื่อยา</td>
+                          <td style="padding:6px 0;font-size:15px;font-weight:600;color:#111827;">{{medicalName}}</td>
+                        </tr>
+                        <tr>
+                          <td style="padding:6px 0;font-size:14px;color:#6b7280;">ขนาดยา</td>
+                          <td style="padding:6px 0;font-size:15px;color:#111827;">{{dose}}</td>
+                        </tr>
+                        <tr>
+                          <td style="padding:6px 0;font-size:14px;color:#6b7280;">วัน–เวลา</td>
+                          <td style="padding:6px 0;font-size:15px;color:#111827;">{{scheduleDate}} เวลา {{scheduleTime}} น.</td>
+                        </tr>
+                        <tr>
+                          <td style="padding:6px 0;font-size:14px;color:#6b7280;">เวลาใช้ยา</td>
+                          <td style="padding:6px 0;font-size:15px;color:#111827;">{{mealTiming}}</td>
+                        </tr>
+                        <tr>
+                          <td style="padding:6px 0;font-size:14px;color:#6b7280;vertical-align:top;">หมายเหตุ</td>
+                          <td style="padding:6px 0;font-size:15px;color:#111827;">{{note}}</td>
+                        </tr>
+                        {{#if medicineConsumeSuggestion}}
+                          <tr>
+                            <td style="padding:6px 0;font-size:14px;color:#6b7280;vertical-align:top;">คำแนะนำการใช้ยา</td>
+                            <td style="padding:6px 0;font-size:15px;color:#111827;">
+                              {{#each medicineConsumeSuggestion}}{{label}}{{#if hasInput}}: {{inputValue}}{{/if}}{{#unless @last}}, {{/unless}}{{/each}}
+                            </td>
+                          </tr>
+                        {{/if}}
+                        </tr>
+                      </table>
+
+                      <!-- CTA Button -->
+                      <div style="text-align:center;margin-top:20px;">
+                        <a href="{{detailsUrl}}" target="_blank" class="btn"
+                           style="background:#26233c;text-decoration:none;display:inline-block;padding:12px 22px;border-radius:10px;color:#ffffff;font-weight:600;font-size:15px;">
+                          ดูรายละเอียด/บันทึกการทานยา
+                        </a>
+                      </div>
+
+                      <!-- Link Fallback -->
+                      <div style="margin-top:16px;padding:12px;border:1px dashed #e5e7eb;border-radius:10px;font-size:13px;color:#4b5563;word-break:break-word;background:#f8fafc;" bgcolor="#f8fafc">
+                        หากปุ่มกดไม่ได้ผล ให้คัดลอกลิงก์นี้ไปวางในแถบที่อยู่ของเบราว์เซอร์:<br />
+                        <span style="color:#111827;">{{detailsUrl}}</span>
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+
+                <p style="margin:18px 0 0;font-size:13px;color:#6b7280;">
+                  โปรดปฏิบัติตามคำแนะนำของแพทย์/เภสัชกร หากมีผลข้างเคียงผิดปกติควรปรึกษาผู้เชี่ยวชาญทันที
+                </p>
+              </td>
+            </tr>
+
+            <!-- Footer -->
+            <tr>
+              <td class="footer" style="background:#f8fafc;padding:18px 28px;text-align:center;border-top:1px solid #e5e7eb;color:#6b7280;" bgcolor="#f8fafc">
+                <p style="margin:0 0 6px;font-size:13px;color:#6b7280;">อีเมลนี้เป็นการแจ้งเตือนอัตโนมัติ กรุณาอย่าตอบกลับ</p>
+                <p style="margin:0;font-size:12px;color:#94a3b8;">© {{year}} ทีมงานของเรา</p>
+              </td>
+            </tr>
+          </table>
+
+          <p style="font-size:12px;color:#94a3b8;margin-top:12px;">
+            ลิงก์แบบย่อ: {{detailsUrl}}
+          </p>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

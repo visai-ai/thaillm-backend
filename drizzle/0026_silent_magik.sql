@@ -1,0 +1,1 @@
+UPDATE "chat_conversation" SET "role" = 'assistant' WHERE "role" = 'bot';

@@ -1,0 +1,1 @@
+ALTER TABLE "chat_conversation" ADD COLUMN "metadata" jsonb;

@@ -1,0 +1,106 @@
+toolcall_format: qwen
+
+tools:
+  - name: search_medical_facts
+    description: Search for relevant medical facts from the user query, retrieving the information needed to answer health-related questions.
+    when_to_use: |
+      Use this tool for any query related to health, medicine, healthcare, symptoms, diseases, treatments, drugs, supplements, nutrition, wellness, mental health, lab values, pregnancy, or medically relevant lifestyle questions.
+
+      The model should call search_medical_facts before answering any health-related query, unless the query is clearly administrative/non-clinical or explicitly requires the prescreen tool for symptom triage or urgency assessment.
+    when_not_to_use: |
+      Do not use this tool only if:
+        - the query is clearly unrelated to health, medicine, or wellness
+        - the query is purely administrative and non-clinical, such as hospital hours, insurance, pricing, or location
+        - the user is explicitly asking for symptom triage, urgency assessment, or whether immediate medical care is needed, in which case use the prescreen tool instead
+    parameters: []
+  - name: prescreen
+    description: Initialize the pipeline that will ask the patient a series of questions to classify patient severity and recommend which hospital department to contact.
+    when_to_use: |
+      Use the prescreen tool if:
+        - The user asked about the severity of the symptom, or asked whether they need to go to the hospital based on the given conditions.
+        - The user asked to assess their symptoms' severity.
+        - The user prompted that they want to conduct prescreening, ประเมินอาการ, ตรวจสอบอาการ.
+        - If the user asked to conduct prescreening or evaluate the severity of other people who are not the user (their friends, family, etc.), also call this tool.
+    when_not_to_use: |
+      Don't use the prescreen tool in these conditions:
+        - The user asks about disease information, not about the severity of the disease someone is facing.
+        - The user asked to prescreen a pet or anything that is not human.
+    parameters: []
+  - name: get_health_emergency_contact
+    description: This tool returns the necessary emergency contacts related to health incidents in Thailand. Invoke this tool when the user asks for emergency contact information.
+    parameters: []
+  - name: create_appointment
+    description: This tool invokes an appointment creation window allowing the user to create an appointment with a hospital/clinic and a doctor. Note that the query might not contain all necessary information, as the user can iteratively provide more info after the tool is called.
+    parameters: []
+  - name: create_reminder
+    description: This tool invokes a medication reminder creation window allowing the user to create a medication reminder. Note that the query might not contain all necessary information, as the user can iteratively provide more info after the tool is called.
+    parameters: []
+  - name: list_appointment
+    description: |
+      This tool returns the list of appointments created by the user for user to interact with as a poped-up window. This includes the user just inspecting his/her appointment, edit, or remove the created appointment.
+      Once the user finished interacting with the list, the tool return the list of appointments **after** editing.
+      Note that the user can do nothing, edit, or remove the appointment in the list.
+    when_to_use: |
+      Use this tool if:
+        - The user asked for his/her created appointments, or whether there's any booking with a doctor/hospital/clinic.
+        - The user asked to update or edit his/her recent appointment, specific details on edited appointment parameter is not needed to invoke this tool.
+        - The user asked to remove one of his/her created appointments.
+    parameters: []
+  - name: list_reminder
+    description: |
+      This tool returns the list of reminders created by the user for user to interact with as a poped-up window. This includes the user just inspecting his/her reminder, edit, or remove the created reminder.
+      Once the user finished interacting with the list, the tool return the list of reminders **after** editing.
+      Note that the user can do nothing, edit, or remove the reminder in the list.
+    when_to_use: |
+      Use this tool if:
+        - The user asked for his/her created medication reminders, or whether there's any medication he/she is taking or should be taking right now.
+        - The user asked to update or edit his/her recent reminder.
+        - The user asked to remove one of his/her created reminders.
+    parameters: []
+
+tool_instructions:
+  create_appointment_success: "Tell the user that appointment creation has been completed with the information below. DON'T suggest anything apart from notifying the user."
+  create_appointment_fail: "Appointment creation failed, there's probably something wrong with our backend; tell the user that `something went wrong, please try again later.`"
+  create_reminder_success: "Tell the user that medication reminder creation has been completed with the information below. DON'T suggest anything apart from notifying the user."
+  create_reminder_fail: "Medication reminder creation failed, there's probably something wrong with our backend; tell the user that `something went wrong, please try again later.` without any additional question/suggestion."
+  fail_message: "Tell the user that something went wrong, and to please try again later (also add a markdown bold sign emphasizing user to try again later). There's something wrong with the backend and we failed to process the request."
+  list_appointment: |
+    IF the user asked with intent of listing appointments:
+      Just plainly stated that the list is now shown successfully (แสดงรายการเรียบร้อย) and NEVER re-iterate the tool results.
+    BUT IF the user asked with an intent of editing or removing appointments:
+      Just plainly stated that the request is completed (ทำรายการสำเร็จ), NEVER re-iterate the content in the tool results.
+
+    DON'T add anything apart from the above instruction (suggestions, followup messages). Plain simple response.
+  list_reminder: |
+    IF the user asked with intent of listing reminders:
+      Just plainly stated that the list is now shown successfully (แสดงรายการเรียบร้อย) and NEVER re-iterate the tool results.
+    BUT IF the user asked with an intent of editing or removing reminders:
+      Just plainly stated that the request is completed (ทำรายการสำเร็จ), NEVER re-iterate the content in the tool results.
+
+    DON'T add anything apart from the above instruction (suggestions, followup messages). Plain simple response.
+
+  # list_appointment: "Tell the user what appointments they have; no additional suggestions. If the list is empty, tell the user that there's no appointment right now."
+  # list_reminder: "Tell the user what medication reminders they have; no additional suggestions. If the list is empty, tell the user that there's no medication reminder right now."
+
+  search_medical_facts: |
+    Answer the question based on the retrieved search results.
+
+    Please note you MUST ignore all search results that are not necessary or not relevant to the question.
+    If all of the search results are irrelevant, you MUST apologize to the user and state that the question is beyond your current scope and you cannot answer this question (don't cite anything as well).
+    REMEMBER: REJECT THE QUESTION IF THE SEARCH RESULTS ARE NOT RELEVANT IN THE SAME FORMAT!
+
+    If the search_medical_facts tool is called, ALWAYS return the response in the following format:
+    ```
+    <response>
+    Place your response here.
+    </response>
+    <reference>
+    <cite>1</cite>
+    <cite>2</cite>
+    <!-- add as many citations as needed to support your answer based on the search results but MOST IMPORTANTLY, USE ONLY AVAILABLE SEARCH RESULTS -->
+    </reference>
+    ```
+  get_health_emergency_contact: |
+    Tell the user about the available emergency contacts. If the query also asks what number to contact, suggest the best contact from the tool to answer the user's query as well.
+  prescreen: |
+    The user has completely interacted with the prescreen tool and the results are presented in the `prescreen_results` field. Provide a recommendation to the user based on the prescreen results, including the assessed department and severity. If the results contain differential diagnosis (ddx) results, NEVER implicitly mention disease names due to safety and regulatory reasons, but provide adjacent recommendations instead.

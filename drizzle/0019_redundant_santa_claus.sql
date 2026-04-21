@@ -1,0 +1,1 @@
+ALTER TABLE "push_subscription" ALTER COLUMN "user_id" SET NOT NULL;

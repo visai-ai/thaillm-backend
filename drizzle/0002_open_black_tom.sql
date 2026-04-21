@@ -1,0 +1,1 @@
+ALTER TABLE "notification" ADD CONSTRAINT "notification_schedule_reminder_user_key" UNIQUE("schedule_id","reminder_time","user_id");

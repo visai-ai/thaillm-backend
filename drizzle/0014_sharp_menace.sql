@@ -1,0 +1,1 @@
+ALTER TABLE "chat_conversation" ADD COLUMN "deleted_at" timestamp with time zone;

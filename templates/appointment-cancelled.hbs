@@ -1,0 +1,162 @@
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <title>แจ้งยกเลิกการนัดหมาย</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="supported-color-schemes" content="light" />
+    <style>
+      :root { color-scheme: light; } html, body { background:#f2f4f7 !important;
+      color:#111827 !important; } .wrapper-bg { background:#f2f4f7; } .container
+      { background:#ffffff; } .header { background:#26233c; color:#ffffff; }
+      .card { background:#f8fafc; border:1px solid #e5e7eb; } .footer {
+      background:#f8fafc; border-top:1px solid #e5e7eb; color:#6b7280; } @media
+      (prefers-color-scheme: dark) { html, body { background:#f2f4f7 !important;
+      color:#111827 !important; } .wrapper-bg { background:#f2f4f7 !important; }
+      .container { background:#ffffff !important; } .header { background:#26233c
+      !important; color:#ffffff !important; } .card { background:#f8fafc
+      !important; border-color:#e5e7eb !important; } .footer {
+      background:#f8fafc !important; border-top-color:#e5e7eb !important;
+      color:#6b7280 !important; } a { color: inherit !important; } } [data-ogsc]
+      .header, [data-ogsb] .header { background:#26233c !important;
+      color:#ffffff !important; } [data-ogsc] .card, [data-ogsb] .card {
+      background:#f8fafc !important; border-color:#e5e7eb !important; }
+      [data-ogsc] .footer, [data-ogsb] .footer { background:#f8fafc !important;
+      border-top-color:#e5e7eb !important; color:#6b7280 !important; }
+    </style>
+  </head>
+
+  <body
+    style="margin:0;padding:0;background:#f2f4f7;font-family:Segoe UI,Tahoma,Arial,sans-serif;line-height:1.6;color:#111827;"
+  >
+
+    <div style="display:none;max-height:0;overflow:hidden;opacity:0;">
+      การนัดหมายที่
+      {{hospitalName}}
+      วันที่
+      {{appointmentDate}}
+      เวลา
+      {{appointmentTime}}
+      น. ถูกยกเลิกแล้ว
+    </div>
+
+    <table
+      role="presentation"
+      width="100%"
+      cellpadding="0"
+      cellspacing="0"
+      class="wrapper-bg"
+      bgcolor="#f2f4f7"
+    >
+      <tr>
+        <td align="center" style="padding:24px;">
+          <table
+            role="presentation"
+            width="100%"
+            cellpadding="0"
+            cellspacing="0"
+            class="container"
+            style="max-width:600px;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,0.08);"
+            bgcolor="#ffffff"
+          >
+            <tr>
+              <td
+                class="header"
+                bgcolor="#26233c"
+                style="background:#26233c;padding:32px 28px;text-align:center;color:#ffffff;"
+              >
+                <h1
+                  style="margin:0;font-size:22px;color:#ffffff;"
+                >แจ้งยกเลิกการนัดหมาย</h1>
+                <p
+                  style="margin:8px 0 0;font-size:14px;opacity:.95;color:#ffffff;"
+                >การนัดหมายของคุณถูกยกเลิกแล้ว</p>
+              </td>
+            </tr>
+
+            <tr>
+              <td
+                style="padding:28px;background:#ffffff;color:#111827;"
+                bgcolor="#ffffff"
+              >
+                <p style="margin:0 0 8px;font-size:16px;">สวัสดี
+                  {{fullName}}</p>
+                <p style="margin:0 0 20px;font-size:15px;color:#4b5563;">
+                  ขอแจ้งให้ทราบว่าการนัดหมายของคุณที่โรงพยาบาลดังกล่าวได้ถูกยกเลิกแล้ว
+                </p>
+
+                <table
+                  width="100%"
+                  role="presentation"
+                  cellpadding="0"
+                  cellspacing="0"
+                  class="card"
+                  style="background:#f8fafc;border:1px solid #e5e7eb;"
+                  bgcolor="#f8fafc"
+                >
+                  <tr>
+                    <td
+                      style="padding:20px;background:#f8fafc;"
+                      bgcolor="#f8fafc"
+                    >
+                      <table
+                        width="100%"
+                        role="presentation"
+                        cellpadding="0"
+                        cellspacing="0"
+                        style="background:#f8fafc;"
+                        bgcolor="#f8fafc"
+                      >
+                        <tr>
+                          <td
+                            style="padding:6px 0;font-size:14px;color:#6b7280;width:30%;"
+                          >โรงพยาบาล</td>
+                          <td
+                            style="padding:6px 0;font-size:15px;font-weight:600;color:#111827;"
+                          >{{hospitalName}}</td>
+                        </tr>
+                        <tr>
+                          <td
+                            style="padding:6px 0;font-size:14px;color:#6b7280;"
+                          >วันที่นัด (ที่ยกเลิก)</td>
+                          <td
+                            style="padding:6px 0;font-size:15px;color:#111827;"
+                          >{{appointmentDate}}</td>
+                        </tr>
+                        <tr>
+                          <td
+                            style="padding:6px 0;font-size:14px;color:#6b7280;"
+                          >เวลา</td>
+                          <td
+                            style="padding:6px 0;font-size:15px;color:#111827;"
+                          >{{appointmentTime}} น.</td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+
+                <p style="margin:18px 0 0;font-size:13px;color:#6b7280;">
+                  หากต้องการนัดหมายใหม่
+                  กรุณาติดต่อโรงพยาบาลหรือใช้ระบบนัดหมายเพื่อสร้างการนัดหมายใหม่
+                </p>
+              </td>
+            </tr>
+
+            <tr>
+              <td
+                class="footer"
+                style="background:#f8fafc;padding:18px 28px;text-align:center;border-top:1px solid #e5e7eb;color:#6b7280;"
+                bgcolor="#f8fafc"
+              >
+                <p
+                  style="margin:0 0 6px;font-size:13px;color:#6b7280;"
+                >อีเมลนี้เป็นการแจ้งอัตโนมัติ กรุณาอย่าตอบกลับ</p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

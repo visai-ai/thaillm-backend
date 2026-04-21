@@ -1,0 +1,1 @@
+ALTER TABLE "pending_tool_call" ALTER COLUMN "tool_call_id" SET DATA TYPE text;

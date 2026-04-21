@@ -1,0 +1,1 @@
+ALTER TABLE "pending_tool_call" DROP COLUMN "expires_at";

@@ -1,0 +1,3 @@
+ALTER TABLE "chat_conversation" ADD COLUMN "response_to_conversation_id" uuid;--> statement-breakpoint
+ALTER TABLE "chat_conversation" ADD COLUMN "category" text;--> statement-breakpoint
+ALTER TABLE "chat_conversation" ADD CONSTRAINT "chat_conversation_response_to_conversation_id_fkey" FOREIGN KEY ("response_to_conversation_id") REFERENCES "public"."chat_conversation"("id") ON DELETE set null ON UPDATE no action;

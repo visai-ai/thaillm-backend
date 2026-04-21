@@ -1,0 +1,1 @@
+ALTER TABLE "appointment" ADD COLUMN "hospital_email" text DEFAULT '';

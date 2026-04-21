@@ -1,0 +1,30 @@
+เรียน เจ้าหน้าที่ฝ่ายนัดหมาย โรงพยาบาล {{hospitalName}}
+<br /><br />
+
+ข้าพเจ้า {{fullName}} อายุ {{contactAge}} ปี มีความประสงค์ขอนัดหมายพบแพทย์เพื่อรับการตรวจวินิจฉัยอาการเพิ่มเติม
+<br /><br />
+
+<strong>อาการที่พบในปัจจุบัน:</strong>
+<br />
+{{{symptomsHtml}}}
+<br /><br />
+
+<strong>แผนกที่ต้องการนัดหมาย:</strong>
+<br />
+{{department}}
+<br /><br />
+
+<strong>วันและเวลาที่สะดวก:</strong>
+<br />
+{{{preferredDatesHtml}}}
+<br /><br />
+
+<strong>ข้อมูลติดต่อ:</strong>
+<br />
+- เบอร์โทรศัพท์: {{contactPhone}}
+<br />
+- อีเมล: {{email}}
+{{#if reasonDetailHtml}}
+<br /><br />
+{{{reasonDetailHtml}}}
+{{/if}}

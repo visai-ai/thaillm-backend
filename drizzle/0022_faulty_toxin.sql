@@ -1,0 +1,1 @@
+ALTER TABLE "chat_conversation" ADD COLUMN "tool_calls" jsonb;

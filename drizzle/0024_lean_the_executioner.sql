@@ -1,0 +1,1 @@
+ALTER TABLE "chat_conversation" RENAME COLUMN "selectedChoices" TO "selected_choices";

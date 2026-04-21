@@ -1,0 +1,1 @@
+ALTER TABLE "user_api_key" ADD COLUMN "name" text NOT NULL;

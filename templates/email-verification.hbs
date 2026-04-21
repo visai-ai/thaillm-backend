@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light">
+    <meta name="supported-color-schemes" content="light">
+    <title>ยืนยันอีเมล</title>
+
+    <style>
+
+      :root { color-scheme: light;}
+
+
+      html, body { background:#ffffff !important; }
+      table, td { background:#ffffff; }
+
+
+      .header { background:#26233c; color:#ffffff; }
+      .card   { background:#f8f9ff; border:2px solid #e8ecff; }
+      .btn    { background:#26233c; color:#ffffff; }
+      .footer { background:#f8f9fa; color:#666666; }
+
+
+      @media (prefers-color-scheme: dark) {
+        html, body { background:#ffffff !important; color:#333333 !important; }
+        table, td  { background:#ffffff !important; }
+        .header { background:#26233c !important; color:#ffffff !important; }
+        .card   { background:#f8f9ff !important; border:2px solid #e8ecff !important; }
+        .btn    { background:#26233c !important; color:#ffffff !important; }
+        .footer { background:#f8f9fa !important; color:#666666 !important; }
+        a       { color: inherit !important; }
+      }
+
+
+      [data-ogsc] .header, [data-ogsb] .header { background:#26233c !important; color:#ffffff !important; }
+      [data-ogsc] .card,   [data-ogsb] .card   { background:#f8f9ff !important; border-color:#e8ecff !important; }
+      [data-ogsc] .btn,    [data-ogsb] .btn    { background:#26233c !important; color:#ffffff !important; }
+      [data-ogsc] .footer, [data-ogsb] .footer { background:#f8f9fa !important; color:#666666 !important; }
+    </style>
+  </head>
+
+  <body style="margin:0;padding:0;background:#ffffff;font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;line-height:1.6;color:#333;">
+
+    <table align="center" width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff"
+      style="max-width:600px;margin:0 auto;background:#ffffff;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,0.1);">
+
+      <!-- Header -->
+      <tr>
+        <td class="header" bgcolor="#26233c" style="background:#26233c;padding:40px 30px;text-align:center;color:#ffffff;">
+          <h1 style="font-size:28px;margin-bottom:10px;">ยืนยันอีเมล</h1>
+        </td>
+      </tr>
+
+      <!-- Content -->
+      <tr>
+        <td style="padding:40px 30px;background:#ffffff;" bgcolor="#ffffff">
+          <h2 style="text-align:center;font-size:24px;margin-bottom:15px;font-weight:600;color:#333;">ยินดีต้อนรับสู่บริการของเรา!</h2>
+          <p style="text-align:center;font-size:16px;color:#666;margin-bottom:15px;">ขอบคุณที่เข้าร่วมกับเรา เรารู้สึกยินดีที่ได้คุณมาเป็นส่วนหนึ่ง</p>
+          <p style="text-align:center;font-size:16px;color:#666;margin-bottom:15px;">เพื่อเริ่มต้นใช้งาน กรุณายืนยันที่อยู่อีเมลของคุณเพื่อเปิดใช้งานบัญชีและปลดล็อกฟีเจอร์ทั้งหมด</p>
+
+          <table width="100%" cellpadding="0" cellspacing="0" class="card" bgcolor="#f8f9ff"
+            style="margin:30px 0;text-align:center;background:#f8f9ff;border:2px solid #e8ecff;padding:30px;">
+            <tr>
+              <td style="background:#f8f9ff;" bgcolor="#f8f9ff">
+                <h3 style="font-size:18px;margin-bottom:20px;color:#333;">ยืนยันที่อยู่อีเมลของคุณ</h3>
+
+                <!-- Button -->
+                <a href="{{verificationUrl}}" target="_blank" class="btn"
+                  style="background:#26233c;color:#ffffff;padding:15px 30px;border-radius:8px;text-decoration:none;font-weight:600;display:inline-block;font-size:16px;">ยืนยันอีเมล</a>
+
+                <!-- Fallback Link -->
+                <div
+                  style="margin-top:20px;padding:15px;border:2px dashed #ddd;border-radius:8px;font-size:14px;color:#666;word-break:break-word;background:#f8f9ff;">
+                  <div style="margin-bottom:10px;font-weight:500;color:#333;">หากปุ่มไม่สามารถใช้งานได้ ให้คัดลอกและวางลิงก์นี้:</div>
+                  <div style="color:#333;">{{verificationUrl}}</div>
+                </div>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+
+      <!-- Footer -->
+      <tr>
+        <td class="footer" bgcolor="#f8f9fa" style="background:#f8f9fa;padding:30px;text-align:center;border-top:1px solid #e9ecef;">
+          <p style="color:#666;margin-bottom:10px;">ขอบคุณที่เลือกใช้บริการของเรา!</p>
+          <p style="font-weight:600;color:#333;">ทีมงาน</p>
+          <p style="font-size:12px;color:#999;margin-top:20px;">อีเมลนี้ถูกส่งเพื่อยืนยันบัญชีของคุณ กรุณาอย่าตอบกลับอีเมลนี้</p>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+ALTER TABLE "pending_tool_call" ADD COLUMN "tool_call_id" uuid;
